@@ -1,0 +1,7 @@
+Sound effects used in Isaac.Prod
+Cassette Player: Cassette (#0571), Joseph Sardin, BigSoundBank / LaSonothèque.
+https://bigsoundbank.com/cassette-player-cassette-s0571.html
+CC0 public-domain equivalent. Edited into shorter cassette selection and insertion cues.
+Switch #5 (#0321), DavidGreck, BigSoundBank / LaSonothèque.
+https://bigsoundbank.com/switch-5-s0321.html
+CC0 public-domain equivalent. Trimmed to one physical switch click.

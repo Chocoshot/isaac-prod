@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Isaac.Prod — Always Moving Forwards.</title><meta name="description" content="Isaac Sim — Programmer, Designer, Developer. Explore my projects.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="finish.css"><link rel="icon" href="assets/favicon.svg"></head>
+<body>
+<header class="header">
+<a href="#home" aria-label="Isaac.Prod home" class="logo"><img id="logo" src="assets/logo-day.svg" alt="IP."></a>
+<nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<button class="theme-toggle" id="theme" aria-label="Switch to night mode" aria-pressed="false"><span class="sun">☀</span><span class="moon">☾</span></button>
+</header>
+<main>
+<section id="home">
+  <div class="titleline"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h1>Always Moving Forwards.</h1></div>
+  <div class="byline"><p><b>Isaac Sim /</b><br>Programmer,<br>Designer,<br>Developer</p></div>
+  <div class="showroom">
+    <div class="forward-arrow" aria-hidden="true"></div>
+    <div id="vehicle" class="hero-2d" aria-label="Animated white sports coupe"><div class="shadow"></div><img class="car-day-image" src="assets/car-hero.png" alt="White early-1990s sports coupe in side profile"><img class="car-night-image" src="assets/car-night.png" alt="" aria-hidden="true"><span class="roller first"></span><span class="roller last"></span><span class="car-grain" aria-hidden="true"></span><div class="beam"></div>
+    <div class="tag power">Rigidbody</div><div class="tag steering">WheelCollider</div><div class="tag light">Light.enabled <i>= false</i></div></div>
+  </div>
+  <div class="dash"><div class="scroll-down" aria-hidden="true"><span></span></div><button id="motion" aria-label="Pause motion">Ⅱ</button></div>
+  </section>
+  <section id="projects" class="section">
+  <div class="section-heading"><span class="stripes"><i></i><i></i><i></i><i></i></span><h2>Projects</h2><span class="jp" lang="ja">作品</span></div>
+  <div class="studio">
+  <div class="rack"><div id="player" tabindex="0" aria-label="Cassette player. Drag or use arrows to rotate."><img src="assets/deck-angle.png" loading="lazy" alt="IP-92 stereo"><span id="readout"></span><button id="load" aria-label="Insert selected cassette"></button></div>
+  <div class="deck-controls"><span>Drag to rotate</span><button id="deck-front" type="button">Front view</button></div><div id="library"></div></div>
+  <div class="viewer"><div class="topline"><img src="assets/logo-night.svg" alt="IP."><span id="count"></span></div>
+  <div id="inspect" tabindex="0" aria-label="Cassette. Drag or use arrow keys to rotate."><img id="still" alt=""></div>
+  <div class="meta"><div aria-live="polite"><h3 id="name"></h3><p id="genre"></p></div></div>
+  <div class="actions"><span id="help">Drag to rotate</span><button id="insert">Insert tape</button></div></div>
+  </div>
+  <details><summary>Project index</summary><div class="indexList"><a href="shifter.html">SHIFTER</a><a href="sten-logistics.html">STEN Logistics</a><a href="neon-courier.html">NEON COURIER</a><a href="opfor.html">OPFOR</a></div></details></section>
+  <section id="skills" class="section skills">
+<div class="section-heading"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h2>Skills &amp; Experience</h2><span class="jp" lang="ja">技術・経験</span></div>
+<div class="skills-grid"><div><h3>Technical skills</h3><dl class="skill-list"><div><dt>Programming</dt><dd>C#, C++, Java, HTML, CSS, JavaScript</dd></div><div><dt>Game development</dt><dd>Unity, OpenGL, gameplay programming, physics, procedural generation, AI</dd></div><div><dt>Design &amp; tools</dt><dd>Figma, UI/UX, shaders, Git, Visual Studio</dd></div></dl></div><div><h3>Experience &amp; education</h3><dl class="skill-list"><div><dt>Nanyang Polytechnic</dt><dd>Diploma in Game Development &amp; Technology</dd></div><div><dt>SHIFTER</dt><dd>Specialisation Project · Unity gameplay and procedural systems</dd></div><div><dt>Retail experience</dt><dd>Giordano · UNIQLO</dd></div></dl><button class="primary resume-placeholder" disabled title="Résumé not finalised yet">View full résumé</button></div></div></section>
+<section id="about" class="section about">
+<div class="section-heading"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h2>About</h2><span class="jp" lang="ja">自己紹介</span></div>
+<div class="about-preview personal-preview"><figure class="personal-portrait"><img src="assets/personal/cockpit.webp" alt="Isaac seated in an aircraft cockpit" loading="lazy"></figure><div class="personal-intro"><h3>Hi, I'm Isaac.</h3><p>I'm a <strong>game development student</strong> based in Singapore. I enjoy bringing programming and design together to build gameplay systems and interactive experiences that feel good to use.</p><p>I'm currently studying Game Development &amp; Technology at <strong>Nanyang Polytechnic</strong>. Outside of development, you'll usually find me sim racing, creating car liveries or exploring automotive culture.</p><a class="primary link" href="about.html">More about me</a></div></div>
+</section>
+<section id="contact" class="section contact">
+<div class="section-heading contact-label"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h2>Contact</h2><span class="jp" lang="ja">お問い合わせ</span></div>
+<div class="contact-grid"><h3>Let's build something.</h3><div><p>Based in Singapore</p><a class="primary link" href="https://github.com/Chocoshot" target="_blank" rel="noopener">GitHub / Chocoshot</a><a class="email" href="mailto:oreanates@gmail.com">oreanates@gmail.com</a></div></div>
+<footer><span>ISAAC.PROD</span><a href="#home">Back to top</a><span>Singapore</span></footer>
+</section>
+</main>
+<script src="theme.js"></script><script src="audio.js"></script><script src="models.js"></script><script src="app.js"></script>
+</body></html>
