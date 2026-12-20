@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>try{if(localStorage.getItem('ip-night')==='1')document.documentElement.classList.add('night')}catch{}document.documentElement.classList.add('theme-initializing')</script><style>html{background:#efefea;color-scheme:light}html.night{background:#17191b;color-scheme:dark}html.night body{--bg:#17191b;--ink:#f0f1ed;--muted:#b3b6b3;--line:#555a5b;--panel:#23262a;--accent:#e25a61;color-scheme:dark}html.theme-initializing,html.theme-initializing *{transition:none!important}</style>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Isaac.Prod — Always Moving Forwards.</title><meta name="description" content="Isaac Sim — Programmer, Designer, Developer. Explore my projects.">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="finish.css"><link rel="icon" href="assets/favicon.svg"></head>
-<body>
+<link rel="stylesheet" href="finish.css"><link rel="stylesheet" href="v11.css?v=1.1.6"><link rel="icon" href="assets/favicon.svg"></head>
+<body><script>if(document.documentElement.classList.contains("night"))document.body.classList.add("night")</script>
 <header class="header">
 <a href="#home" aria-label="Isaac.Prod home" class="logo"><img id="logo" src="assets/logo-day.svg" alt="IP."></a>
-<nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main navigation"><a href="#projects">Projects</a><a href="#skills">Profile</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <button class="theme-toggle" id="theme" aria-label="Switch to night mode" aria-pressed="false"><span class="sun">☀</span><span class="moon">☾</span></button>
 </header>
 <main>
@@ -23,28 +23,44 @@
   <div class="dash"><div class="scroll-down" aria-hidden="true"><span></span></div><button id="motion" aria-label="Pause motion">Ⅱ</button></div>
   </section>
   <section id="projects" class="section">
-  <div class="section-heading"><span class="stripes"><i></i><i></i><i></i><i></i></span><h2>Projects</h2><span class="jp" lang="ja">作品</span></div>
+  <div class="section-heading"><span class="stripes"><i></i><i></i><i></i><i></i></span><h2>Projects</h2><img class="jp-outline" src="assets/jp-projects-outline.png" alt="" aria-hidden="true"></div>
   <div class="studio">
-  <div class="rack"><div id="player" tabindex="0" aria-label="Cassette player. Drag or use arrows to rotate."><img src="assets/deck-angle.png" loading="lazy" alt="IP-92 stereo"><span id="readout"></span><button id="load" aria-label="Insert selected cassette"></button></div>
-  <div class="deck-controls"><span>Drag to rotate</span><button id="deck-front" type="button">Front view</button></div><div id="library"></div></div>
+  <div class="rack"><div id="player" data-preview-view="right" tabindex="0" aria-label="Cassette player. Drag or use arrows to rotate."><img src="assets/deck-match-right.png" draggable="false" alt="IP-92 stereo"><span id="readout"></span><button id="load" aria-label="Insert selected cassette"></button></div>
+  <div class="deck-controls"><span id="deck-help">Loading 3D · preview available</span><button id="deck-front" type="button">Front view</button></div><div id="library"></div></div>
   <div class="viewer"><div class="topline"><img src="assets/logo-night.svg" alt="IP."><span id="count"></span></div>
-  <div id="inspect" tabindex="0" aria-label="Cassette. Drag or use arrow keys to rotate."><img id="still" alt=""></div>
+  <div id="inspect" tabindex="0" aria-label="Cassette. Drag or use arrow keys to rotate."><img id="still" draggable="false" src="assets/shifter-preview.png" alt="SHIFTER cassette"></div>
   <div class="meta"><div aria-live="polite"><h3 id="name"></h3><p id="genre"></p></div></div>
-  <div class="actions"><span id="help">Drag to rotate</span><button id="insert">Insert tape</button></div></div>
+  <div class="actions"><div class="viewer-controls"><span id="help">Loading 3D · preview available</span><button id="reset-tape" type="button">Reset view</button><button id="retry-3d" type="button" hidden>Retry 3D</button></div><div class="project-actions"><a id="open-project" href="shifter.html">Open project</a><button id="insert" type="button">Insert tape</button></div></div></div>
   </div>
   <details><summary>Project index</summary><div class="indexList"><a href="shifter.html">SHIFTER</a><a href="sten-logistics.html">STEN Logistics</a><a href="neon-courier.html">NEON COURIER</a><a href="opfor.html">OPFOR</a></div></details></section>
-  <section id="skills" class="section skills">
-<div class="section-heading"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h2>Skills &amp; Experience</h2><span class="jp" lang="ja">技術・経験</span></div>
-<div class="skills-grid"><div><h3>Technical skills</h3><dl class="skill-list"><div><dt>Programming</dt><dd>C#, C++, Java, HTML, CSS, JavaScript</dd></div><div><dt>Game development</dt><dd>Unity, OpenGL, gameplay programming, physics, procedural generation, AI</dd></div><div><dt>Design &amp; tools</dt><dd>Figma, UI/UX, shaders, Git, Visual Studio</dd></div></dl></div><div><h3>Experience &amp; education</h3><dl class="skill-list"><div><dt>Nanyang Polytechnic</dt><dd>Diploma in Game Development &amp; Technology</dd></div><div><dt>SHIFTER</dt><dd>Specialisation Project · Unity gameplay and procedural systems</dd></div><div><dt>Retail experience</dt><dd>Giordano · UNIQLO</dd></div></dl><a class="primary"
-   style="margin-top:28px"
-   href="assets/Isaac_Sim_Resume_Public.pdf"
-   target="_blank"
-   rel="noopener noreferrer">
-    View full résumé
-</a></div></div></section>
+<section id="skills" class="section skills profile-section">
+  <div class="section-heading"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h2>Skills</h2><img class="jp-outline" src="assets/jp-skills-outline.png" alt="" aria-hidden="true"></div>
+  <dl class="profile-grid skill-list">
+    <div><dt>Programming</dt><dd>C#, C++, Java, HTML, CSS, JavaScript</dd></div>
+    <div><dt>Game development</dt><dd>Unity, OpenGL, gameplay programming, physics, procedural generation, AI</dd></div>
+    <div><dt>Design &amp; tools</dt><dd>Figma, UI/UX, shaders, Git, Visual Studio</dd></div>
+  </dl>
+  <div class="skills-actions">
+  <nav class="profile-jumps" aria-label="Profile sections"><a href="#education">Education ↓</a><a href="#experience">Experience ↓</a></nav>
+  <div class="resume-action"><a class="primary" href="assets/Isaac_Sim_Resume_Public.pdf" target="_blank" rel="noopener noreferrer">View full résumé</a></div>
+  </div>
+</section>
+<section id="education" class="section profile-section">
+  <div class="section-heading"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h2>Education</h2><img class="jp-outline" src="assets/jp-education-outline.png" alt="" aria-hidden="true"></div>
+  <dl class="profile-grid education-grid skill-list">
+    <div><dt>Diploma in Game Development &amp; Technology</dt><dd>Nanyang Polytechnic · Expected graduation 2027</dd></div>
+  </dl>
+</section>
+<section id="experience" class="section profile-section">
+  <div class="section-heading"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h2>Experience</h2><img class="jp-outline" src="assets/jp-experience-outline.png" alt="" aria-hidden="true"></div>
+  <dl class="profile-grid experience-grid skill-list">
+    <div><dt>SHIFTER</dt><dd>Specialisation Project · Unity gameplay and procedural systems</dd></div>
+    <div><dt>Retail experience</dt><dd>Giordano · UNIQLO</dd></div>
+  </dl>
+</section>
 <section id="about" class="section about">
-<div class="section-heading"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h2>About</h2><span class="jp" lang="ja">自己紹介</span></div>
-<div class="about-preview personal-preview"><figure class="personal-portrait"><img src="assets/personal/cockpit.webp" alt="Isaac seated in an aircraft cockpit" loading="lazy"></figure><div class="personal-intro"><h3>Hi, I'm Isaac.</h3><p>I'm a <strong>game development student</strong> based in Singapore. I enjoy bringing programming and design together to build gameplay systems and interactive experiences that feel good to use.</p><p>I'm currently studying Game Development &amp; Technology at <strong>Nanyang Polytechnic</strong>. Outside of development, you'll usually find me sim racing, creating car liveries or exploring automotive culture.</p><a class="primary link" href="about.html">More about me</a></div></div>
+<div class="section-heading"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h2>About</h2><img class="jp-outline" src="assets/jp-about-outline.png" alt="" aria-hidden="true"></div>
+<div class="about-preview personal-preview"><figure class="personal-portrait"><img src="assets/personal/cockpit.webp" alt="Isaac seated in an aircraft cockpit" loading="lazy"></figure><div class="personal-intro"><h3>Hi, I'm Isaac.</h3><p>I'm a <strong>game development student</strong> based in Singapore. I enjoy bringing programming and design together to build gameplay systems and interactive experiences that feel good to use.</p><p>I'm currently studying <strong>Game Development &amp; Technology</strong> at Nanyang Polytechnic. Outside of development, you'll usually find me sim racing, creating car liveries or exploring automotive culture.</p><a class="primary link" href="about.html">More about me</a></div></div>
 </section>
 <section id="contact" class="section contact">
 <div class="section-heading contact-label"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h2>Contact</h2><span class="jp" lang="ja">お問い合わせ</span></div>
@@ -52,5 +68,5 @@
 <footer><span>ISAAC.PROD</span><a href="#home">Back to top</a><span>Singapore</span></footer>
 </section>
 </main>
-<script src="theme.js"></script><script src="audio.js"></script><script src="models.js"></script><script src="app.js"></script>
+<script src="theme.js?v=1.1.6"></script><script src="audio.js?v=1.1"></script><script src="app.js?v=1.1.6"></script>
 </body></html>

@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
-function theme(night){document.body.classList.toggle('night',night);$('logo').src='assets/logo-'+(night?'night':'day')+'.svg';$('theme').setAttribute('aria-pressed',String(night));$('theme').setAttribute('aria-label',night?'Switch to day mode':'Switch to night mode');try{localStorage.setItem('ip-night',night?'1':'0')}catch{}}
-let initial=false;try{initial=localStorage.getItem('ip-night')==='1'}catch{}theme(initial);$('theme').onclick=()=>theme(!document.body.classList.contains('night'));
+function theme(night){document.documentElement.classList.toggle('night',night);document.body.classList.toggle('night',night);$('logo').src='assets/logo-'+(night?'night':'day')+'.svg';$('theme').setAttribute('aria-pressed',String(night));$('theme').setAttribute('aria-label',night?'Switch to day mode':'Switch to night mode');try{localStorage.setItem('ip-night',night?'1':'0')}catch{}}
+let initial=false;try{initial=localStorage.getItem('ip-night')==='1'}catch{}theme(initial);requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('theme-initializing')));window.addEventListener('pageshow',event=>{if(event.persisted){try{theme(localStorage.getItem('ip-night')==='1')}catch{}}});$('theme').onclick=()=>theme(!document.body.classList.contains('night'));
 const social=document.createElement('nav');social.className='fixed-social';social.setAttribute('aria-label','Social profiles');
 const svg=(d)=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
 const links=[
