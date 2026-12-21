@@ -4150,9 +4150,11 @@ function rotateTape(dx,dy){
 }
 pointerControls(el('inspect'),rotateTape,key=>rotateTape(key==='ArrowLeft'?-22:key==='ArrowRight'?22:0,key==='ArrowUp'?-22:key==='ArrowDown'?22:0));
 function rotateDeck(dx,dy){
- deckYaw=clamp(deckYaw+dx*.009,-.8,.8);deckPitch=clamp(deckPitch+dy*.009,0,.65);deckView();
+ deckYaw=clamp(deckYaw-dx*.009,-.8,.8);
+ deckPitch=clamp(deckPitch+dy*.009,0,.65);
+ deckView();
 }
-pointerControls(el('player'),rotateDeck,key=>rotateDeck(key==='ArrowLeft'?-17:key==='ArrowRight'?17:0,key==='ArrowUp'?17:key==='ArrowDown'?-17:0));
+pointerControls(el('player'),rotateDeck,key=>rotateDeck(key==='ArrowLeft'?17:key==='ArrowRight'?-17:0,key==='ArrowUp'?17:key==='ArrowDown'?-17:0));
 
 function resetInsertion(){
  clearTimeout(navigationTimer);navigationTimer=null;

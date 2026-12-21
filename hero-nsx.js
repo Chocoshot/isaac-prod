@@ -116,8 +116,8 @@
    if(e.pointerType==='touch'&&!drag.moved&&Math.abs(dy)>Math.abs(dx))return;
    drag.moved=true;vehicle.dataset.dragging='true';
    if(e.cancelable)e.preventDefault();
-   goalYaw=clamp(drag.yaw+dx*.003,-MAX_YAW,MAX_YAW);
-   if(e.pointerType!=='touch')goalPitch=clamp(drag.pitch-dy*.002,0,MAX_PITCH);
+   goalYaw=clamp(drag.yaw-dx*.003,-MAX_YAW,MAX_YAW);
+   if(e.pointerType!=='touch')goalPitch=clamp(drag.pitch+dy*.002,0,MAX_PITCH);
    needsDraw=true;
  }
  function up(e){if(!drag||drag.id!==e.pointerId)return;drag=null;vehicle.removeAttribute('data-dragging');if(vehicle.hasPointerCapture(e.pointerId))vehicle.releasePointerCapture(e.pointerId);}

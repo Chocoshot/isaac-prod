@@ -61,3 +61,10 @@
 @media(prefers-reduced-motion:reduce){
  #vehicle.hero-nsx,.nsx-wheel{animation:none!important}
 }
+
+/* Mobile headlight annotation alignment */
+@media (max-width: 600px) {
+    #vehicle.hero-nsx .light:after {
+        left: calc(82% - 4.5cqw - 3px);
+    }
+}
