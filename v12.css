@@ -1,0 +1,63 @@
+/* v1.2: licensed NSX hero. All other sections retain the v1.1.9 layout. */
+#vehicle.hero-nsx{aspect-ratio:2.8;width:min(86%,calc(160vh - 145px));transform:translate(4%,-3vh);isolation:isolate}
+.nsx-visual{position:absolute;inset:0;z-index:1;--nsx-edge:#ab2939;filter:drop-shadow(1px 0 0 var(--nsx-edge)) drop-shadow(-1px 0 0 var(--nsx-edge)) drop-shadow(0 1px 0 var(--nsx-edge)) drop-shadow(0 -1px 0 var(--nsx-edge));pointer-events:none}
+.night .nsx-visual{--nsx-edge:#e56a72}
+#vehicle .nsx-still{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;opacity:1;transition:opacity .3s ease;filter:none}
+#vehicle .nsx-night{opacity:0}
+.night #vehicle .nsx-day{opacity:0}
+.night #vehicle .nsx-night{opacity:1;filter:brightness(.85)}
+.nsx-live-host{position:absolute;inset:0;opacity:0;transition:opacity .2s;pointer-events:none}
+.nsx-live-host model-viewer{display:block;width:100%;height:100%;background:transparent;--poster-color:transparent;--progress-bar-height:0px;pointer-events:none}
+.nsx-visual[data-hero-state="live"] .nsx-live-host{opacity:1}
+#vehicle .nsx-visual[data-hero-state="live"] .nsx-still{opacity:0}
+#vehicle.hero-nsx .tag{z-index:3}
+#vehicle.hero-nsx .power{left:25%;top:1%}
+#vehicle.hero-nsx .light{right:1%;top:9%}
+#vehicle.hero-nsx .steering{left:63%;top:100%}
+#vehicle.hero-nsx .tag:before{width:5cqw}
+#vehicle.hero-nsx .power:after,#vehicle.hero-nsx .light:after{left:calc(-3.21cqw - 3px);top:calc(130% + 3.83cqw - 3px)}
+#vehicle.hero-nsx .steering:after{left:calc(100% + 3.41cqw - 3px);top:calc(-3.66cqw - 3px)}
+#contact footer{flex-wrap:wrap;gap:12px 24px}
+#contact .asset-credits{margin:12px 0 0;padding:0;border:0;color:inherit;max-width:740px;font-size:13px}
+#contact .asset-credits summary{cursor:pointer;font:12px Mono,monospace;opacity:.8}
+#contact .asset-credits p{font-size:13px;line-height:1.65;margin:12px 0 0}
+#contact .asset-credits a{color:inherit;text-decoration:underline}
+@media(max-width:768px){
+ #vehicle.hero-nsx{width:96%;transform:translate(1%,-1vh)}
+ #vehicle.hero-nsx .power{left:24%;top:-13%}
+ #vehicle.hero-nsx .light{right:1%;top:-7%}
+ #vehicle.hero-nsx .steering{top:106%;left:53%}
+ #vehicle.hero-nsx .tag:before{width:7cqw}
+ #vehicle.hero-nsx .power:after,#vehicle.hero-nsx .light:after{left:calc(-4.5cqw - 3px);top:calc(130% + 5.36cqw - 3px)}
+ #vehicle.hero-nsx .steering:after{left:calc(100% + 4.77cqw - 3px);top:calc(-5.12cqw - 3px)}
+}
+@media(prefers-reduced-motion:reduce){#vehicle.hero-nsx,.nsx-visual *{animation:none!important;transition:none!important}}
+
+/* v1.2.1 — subtle vehicle motion, larger framing, and live 3D controls. */
+#vehicle.hero-nsx{--nsx-offset-x:2.8%;--nsx-offset-y:-3vh;width:min(94%,calc(172vh - 145px));aspect-ratio:2.8;transform:translate(var(--nsx-offset-x),var(--nsx-offset-y));animation:nsx-idle 2.4s ease-in-out infinite alternate;touch-action:pan-y;cursor:default}
+@keyframes nsx-idle{from{transform:translate(var(--nsx-offset-x),var(--nsx-offset-y))}to{transform:translate(var(--nsx-offset-x),calc(var(--nsx-offset-y) - 2px))}}
+#vehicle.hero-nsx[data-rotatable="true"]{cursor:grab}
+#vehicle.hero-nsx[data-dragging="true"]{cursor:grabbing}
+#vehicle.hero-nsx:focus-visible{outline:1px dashed var(--accent);outline-offset:8px}
+.paused #vehicle.hero-nsx{animation-play-state:paused}
+#vehicle.hero-nsx .power{left:28%;top:4%}
+#vehicle.hero-nsx .light{right:1%;top:10%}
+#vehicle.hero-nsx .steering{left:63%;top:98%}
+#vehicle .nsx-live-host canvas{display:block;width:100%;height:100%;position:absolute;inset:0;pointer-events:none;object-fit:unset}
+.nsx-visual[data-hero-state="preview"] .nsx-wheel{display:block}
+.nsx-visual[data-hero-state="live"] .nsx-wheel{display:none}
+.nsx-wheel{display:none;position:absolute;inset:0;background:center/100% 100% no-repeat url('assets/nsx-day.png');clip-path:circle(5.0cqw at var(--cx) var(--cy));transform-origin:var(--cx) var(--cy);animation:nsx-wheel-turn 1.8s linear infinite;pointer-events:none}
+.nsx-wheel-rear{--cx:24.82%;--cy:62.87%}
+.nsx-wheel-front{--cx:76.42%;--cy:62.87%}
+.night .nsx-wheel{background-image:url('assets/nsx-night.png');filter:brightness(.85)}
+@keyframes nsx-wheel-turn{to{transform:rotate(360deg)}}
+.paused .nsx-wheel{animation-play-state:paused}
+@media(max-width:768px){
+ #vehicle.hero-nsx{--nsx-offset-x:1%;--nsx-offset-y:-1vh;width:96%}
+ #vehicle.hero-nsx .power{left:24%;top:-13%}
+ #vehicle.hero-nsx .light{right:1%;top:-7%}
+ #vehicle.hero-nsx .steering{left:53%;top:106%}
+}
+@media(prefers-reduced-motion:reduce){
+ #vehicle.hero-nsx,.nsx-wheel{animation:none!important}
+}

@@ -63,7 +63,7 @@ details summary{cursor:pointer;padding:12px 0}.indexList{display:flex;flex-wrap:
 .forward-arrow{position:absolute;left:16%;right:0;top:36%;height:36%;z-index:-1;background:radial-gradient(circle,var(--accent) .85px,transparent 1.12px) 0 0/4px 4px;clip-path:polygon(0 31%,79% 31%,79% 0,100% 50%,79% 100%,79% 69%,0 69%);opacity:.85;animation:arrow-flow 1.15s linear infinite}
 @keyframes arrow-flow{to{background-position:-32px 0}}
 .paused .forward-arrow{animation-play-state:paused}
-.hero-2d .roller{display:block;position:absolute;inset:0;background:center/contain no-repeat url(assets/car-hero.png);clip-path:circle(7.15cqw at var(--x) var(--y));transform-origin:var(--x) var(--y);animation:turn 1.65s linear infinite;pointer-events:none}
+.hero-2d .roller{display:block;position:absolute;inset:0;background:center/contain no-repeat url(assets/nsx-day.png);clip-path:circle(7.15cqw at var(--x) var(--y));transform-origin:var(--x) var(--y);animation:turn 1.65s linear infinite;pointer-events:none}
 .hero-2d .roller.first{--x:21.05%;--y:71.6%}
 .hero-2d .roller.last{--x:80%;--y:72.5%}
 .paused .hero-2d .roller{animation-play-state:paused}
@@ -174,9 +174,9 @@ details summary{cursor:pointer;padding:12px 0}.indexList{display:flex;flex-wrap:
 .hero-2d .roller{clip-path:circle(5.2cqw at var(--x) var(--y));animation-duration:2.1s}
 .hero-2d .roller.first{--x:21.08%;--y:71.3%}
 .hero-2d .roller.last{--x:79.82%;--y:72.05%}
-.night .hero-2d .roller{background-image:url(assets/car-night.png);filter:brightness(.85)}
-.car-grain{position:absolute;inset:0;pointer-events:none;z-index:2;background:url(assets/grain.svg);mask:url(assets/car-hero.png) center/contain no-repeat;opacity:.27;mix-blend-mode:multiply}
-.night .car-grain{mask-image:url(assets/car-night.png);mix-blend-mode:screen;opacity:.16}
+.night .hero-2d .roller{background-image:url(assets/nsx-night.png);filter:brightness(.85)}
+.car-grain{position:absolute;inset:0;pointer-events:none;z-index:2;background:url(assets/grain.svg);mask:url(assets/nsx-day.png) center/contain no-repeat;opacity:.27;mix-blend-mode:multiply}
+.night .car-grain{mask-image:url(assets/nsx-night.png);mix-blend-mode:screen;opacity:.16}
 .hero-2d .beam{right:-21%;top:34%;height:30%;width:28%;background:linear-gradient(90deg,#fff1c38c,transparent);filter:blur(15px);z-index:0}
 #player{aspect-ratio:1.58;transform:none;filter:none;touch-action:none;cursor:grab}
 #player:active{cursor:grabbing}

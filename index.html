@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Isaac.Prod — Always Moving Forwards.</title><meta name="description" content="Isaac Sim — Programmer, Designer, Developer. Explore my projects.">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="finish.css"><link rel="stylesheet" href="v11.css?v=1.1.8"><link rel="icon" href="assets/favicon.svg"></head>
+<link rel="stylesheet" href="finish.css"><link rel="stylesheet" href="v11.css?v=1.1.8"><link rel="stylesheet" href="v12.css?v=1.2.2"><link rel="icon" href="assets/favicon.svg"></head>
 <body><script>if(document.documentElement.classList.contains("night"))document.body.classList.add("night")</script>
 <header class="header">
 <a href="#home" aria-label="Isaac.Prod home" class="logo"><img id="logo" src="assets/logo-day.svg" alt="IP."></a>
@@ -17,8 +17,15 @@
   <div class="byline"><p><b>Isaac Sim /</b><br>Programmer,<br>Designer,<br>Developer</p></div>
   <div class="showroom">
     <div class="forward-arrow" aria-hidden="true"></div>
-    <div id="vehicle" class="hero-2d" aria-label="Animated white sports coupe"><div class="shadow"></div><img class="car-day-image" src="assets/car-hero.png" alt="White early-1990s sports coupe in side profile"><img class="car-night-image" src="assets/car-night.png" alt="" aria-hidden="true"><span class="roller first"></span><span class="roller last"></span><span class="car-grain" aria-hidden="true"></span><div class="beam"></div>
-    <div class="tag power">Rigidbody</div><div class="tag steering">WheelCollider</div><div class="tag light">Light.enabled <i>= false</i></div></div>
+    <div id="vehicle" class="hero-2d hero-nsx" tabindex="0" aria-label="Animated white Honda NSX. Drag to rotate slightly, or use arrow keys. Press Home to reset.">
+      <div class="nsx-visual" id="nsx-visual" data-hero-state="preview">
+        <img class="nsx-still nsx-day" src="assets/nsx-day.png" alt="White Honda NSX with closed headlights">
+        <img class="nsx-still nsx-night" src="assets/nsx-night.png" alt="" aria-hidden="true">
+        <span class="nsx-wheel nsx-wheel-rear" aria-hidden="true"></span><span class="nsx-wheel nsx-wheel-front" aria-hidden="true"></span>
+        <div class="nsx-live-host" id="nsx-live-host" aria-hidden="true"></div>
+      </div>
+      <div class="tag power">Rigidbody</div><div class="tag steering">WheelCollider</div><div class="tag light">Light.enabled <i>= false</i></div>
+    </div>
   </div>
   <div class="dash"><div class="scroll-down" aria-hidden="true"><span></span></div><button id="motion" aria-label="Pause motion">Ⅱ</button></div>
   </section>
@@ -66,7 +73,8 @@
 <div class="section-heading contact-label"><span class="stripes" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h2>Contact</h2><span class="jp" lang="ja">お問い合わせ</span></div>
 <div class="contact-grid"><h3>Let's build something.</h3><div><p>Based in Singapore</p><a class="primary link" href="https://github.com/Chocoshot" target="_blank" rel="noopener">GitHub / Chocoshot</a><a class="email" href="mailto:oreanates@gmail.com">oreanates@gmail.com</a></div></div>
 <footer><span>ISAAC.PROD</span><a href="#home">Back to top</a><span>Singapore</span></footer>
+<details class="asset-credits" id="asset-credits"><summary>Asset credits</summary><p><a href="https://sketchfab.com/3d-models/honda-nsx-1990-1cc15628a00a4739a6b6c01128927c8d" target="_blank" rel="noopener noreferrer">Honda NSX 1990</a> by <a href="https://sketchfab.com/Lexyc16" target="_blank" rel="noopener noreferrer">Lexyc16</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution</a> (see source listing; NoAI). Adapted with a white paint material, applied modifiers, GLB conversion, and studio-rendered image fallbacks. Website interaction and presentation by Isaac.Prod.</p></details>
 </section>
 </main>
-<script src="theme.js?v=1.1.8"></script><script src="audio.js?v=1.1"></script><script src="navigation.js?v=1.1.8"></script><script src="app.js?v=1.1.8"></script>
+<script src="theme.js?v=1.1.8"></script><script src="audio.js?v=1.1"></script><script src="navigation.js?v=1.1.8"></script><script src="app.js?v=1.2.1"></script><script src="hero-nsx.js?v=1.2.3"></script>
 </body></html>
