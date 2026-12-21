@@ -3840,9 +3840,9 @@ let transitionFrame=null,transitionCanvas=null,transitionCanvasStyle=null,insert
 let yaw=.12, pitch=-.16, deckYaw=.32, deckPitch=.34;
 let tapeViewer=null, deckViewer=null, projectObserver=null, ready=false, destroyed=false, tapeRequest=0, deckRequest=0;
 const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
-const matchedTape=id=>id==='sten-logistics'||id==='opfor';
-const tapePreview=id=>'assets/'+(matchedTape(id)?id+'-matched':id==='shifter'?'shifter-preview':id)+'.png';
-const tapeThumbnail=id=>matchedTape(id)?'assets/'+id+'-matched-thumb.png':tapePreview(id);
+const matchedTape=id=>projects.some(([projectId])=>projectId===id);
+const tapePreview=id=>'assets/'+id+'-matched.png';
+const tapeThumbnail=id=>'assets/'+id+'-matched-thumb.png';
 
 function updateMotion(){
  document.body.classList.toggle('paused',paused);

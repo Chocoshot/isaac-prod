@@ -70,7 +70,7 @@
 .profile-section .section-heading{margin-bottom:24px}
 .profile-section .section-heading h2,#skills .section-heading h2{font-size:clamp(32px,3.5vw,54px)}
 .profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,64px);margin:0}
-.profile-grid>div{border-top:2px solid var(--line);padding:15px 0 8px;min-width:0}
+.profile-grid>div{border:0;padding:4px 0 8px;min-width:0}
 .profile-grid dt{margin:0 0 8px;font-size:clamp(18px,1.55vw,24px)}
 .profile-grid dd{margin:0;font-size:clamp(15px,1.2vw,18px);line-height:1.6}
 .education-grid{grid-template-columns:minmax(0,1fr)}
