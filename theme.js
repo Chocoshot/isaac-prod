@@ -1,6 +1,15 @@
 const $=id=>document.getElementById(id);
-function theme(night){document.documentElement.classList.toggle('night',night);document.body.classList.toggle('night',night);$('logo').src='assets/logo-'+(night?'night':'day')+'.svg';$('theme').setAttribute('aria-pressed',String(night));$('theme').setAttribute('aria-label',night?'Switch to day mode':'Switch to night mode');try{localStorage.setItem('ip-night',night?'1':'0')}catch{}}
-let initial=false;try{initial=localStorage.getItem('ip-night')==='1'}catch{}theme(initial);requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('theme-initializing')));window.addEventListener('pageshow',event=>{if(event.persisted){try{theme(localStorage.getItem('ip-night')==='1')}catch{}}});$('theme').onclick=()=>theme(!document.body.classList.contains('night'));
+const systemTheme=matchMedia('(prefers-color-scheme: dark)');
+let override=null;
+function readOverride(){try{const saved=localStorage.getItem('ip-theme-override');return saved==='1'?true:saved==='0'?false:null}catch{return override}}
+function theme(night){document.documentElement.classList.toggle('night',night);document.body.classList.toggle('night',night);$('logo').src='assets/logo-'+(night?'night':'day')+'.svg';$('theme').setAttribute('aria-pressed',String(night));$('theme').setAttribute('aria-label',night?'Switch to day mode':'Switch to night mode')}
+function syncTheme(){override=readOverride();theme(override??systemTheme.matches)}
+syncTheme();
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.documentElement.classList.remove('theme-initializing')));
+systemTheme.addEventListener?.('change',()=>{if(override===null)theme(systemTheme.matches)});
+window.addEventListener('pageshow',syncTheme);
+window.addEventListener('storage',e=>{if(e.key==='ip-theme-override'||e.key===null)syncTheme()});
+$('theme').onclick=()=>{override=!document.body.classList.contains('night');theme(override);try{localStorage.setItem('ip-theme-override',override?'1':'0')}catch{}};
 const social=document.createElement('nav');social.className='fixed-social';social.setAttribute('aria-label','Social profiles');
 const svg=(d)=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
 const links=[

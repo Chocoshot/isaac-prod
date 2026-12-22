@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
-<head><script>try{if(localStorage.getItem('ip-night')==='1')document.documentElement.classList.add('night')}catch{}document.documentElement.classList.add('theme-initializing')</script><style>html{background:#efefea;color-scheme:light}html.night{background:#17191b;color-scheme:dark}html.night body{--bg:#17191b;--ink:#f0f1ed;--muted:#b3b6b3;--line:#555a5b;--panel:#23262a;--accent:#e25a61;color-scheme:dark}html.theme-initializing,html.theme-initializing *{transition:none!important}</style>
+<head><script>(()=>{let dark=matchMedia('(prefers-color-scheme: dark)').matches;try{const saved=localStorage.getItem('ip-theme-override');if(saved==='1'||saved==='0')dark=saved==='1'}catch{}document.documentElement.classList.toggle('night',dark)})();document.documentElement.classList.add('theme-initializing')</script><style>html{background:#efefea;color-scheme:light}html.night{background:#17191b;color-scheme:dark}html.night body{--bg:#17191b;--ink:#f0f1ed;--muted:#b3b6b3;--line:#555a5b;--panel:#23262a;--accent:#e25a61;color-scheme:dark}html.theme-initializing,html.theme-initializing *{transition:none!important}</style>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Isaac.Prod — Always Moving Forwards.</title><meta name="description" content="Isaac Sim — Programmer, Designer, Developer. Explore my projects.">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="finish.css"><link rel="stylesheet" href="v11.css?v=1.1.8"><link rel="stylesheet" href="v12.css?v=1.2.6"><link rel="icon" href="assets/favicon.svg"></head>
+<link rel="stylesheet" href="finish.css"><link rel="stylesheet" href="v11.css?v=1.1.8"><link rel="stylesheet" href="v12.css?v=1.2.11"><link rel="icon" href="assets/favicon.svg"></head>
 <body><script>if(document.documentElement.classList.contains("night"))document.body.classList.add("night")</script>
 <header class="header">
 <a href="#home" aria-label="Isaac.Prod home" class="logo"><img id="logo" src="assets/logo-day.svg" alt="IP."></a>
@@ -17,14 +17,14 @@
   <div class="byline"><p><b>Isaac Sim /</b><br>Programmer,<br>Designer,<br>Developer</p></div>
   <div class="showroom">
     <div class="forward-arrow" aria-hidden="true"></div>
-    <div id="vehicle" class="hero-2d hero-nsx" tabindex="0" aria-label="Animated white Honda NSX. Drag to rotate slightly, or use arrow keys. Press Home to reset.">
-      <div class="nsx-visual" id="nsx-visual" data-hero-state="preview">
+    <div id="vehicle" class="hero-2d hero-nsx" tabindex="0" aria-label="Animated white Honda NSX. Drag to rotate or use arrow keys. Press Home to reset.">
+      <canvas id="nsx-beams" aria-hidden="true"></canvas><div class="nsx-visual" id="nsx-visual" data-hero-state="preview">
         <img class="nsx-still nsx-day" src="assets/nsx-day.png" alt="White Honda NSX with closed headlights">
         <img class="nsx-still nsx-night" src="assets/nsx-night.png" alt="" aria-hidden="true">
         <span class="nsx-wheel nsx-wheel-rear" aria-hidden="true"></span><span class="nsx-wheel nsx-wheel-front" aria-hidden="true"></span>
         <div class="nsx-live-host" id="nsx-live-host" aria-hidden="true"></div>
       </div>
-      <div class="tag power">Rigidbody</div><div class="tag steering">WheelCollider</div><div class="tag light">Light.enabled <i>= false</i></div>
+      <span id="nsx-loading" role="status" hidden>Loading 3D model…</span><div class="tag power">Rigidbody</div><div class="tag steering">WheelCollider</div><div class="tag light">Light.enabled <i>= false</i></div>
     </div>
   </div>
   <div class="dash"><div class="scroll-down" aria-hidden="true"><span></span></div><button id="motion" aria-label="Pause motion">Ⅱ</button></div>
@@ -32,12 +32,12 @@
   <section id="projects" class="section">
   <div class="section-heading"><span class="stripes"><i></i><i></i><i></i><i></i></span><h2>Projects</h2><img class="jp-outline" src="assets/jp-projects-outline.png" alt="" aria-hidden="true"></div>
   <div class="studio">
-  <div class="rack"><div id="player" data-preview-view="right" tabindex="0" aria-label="Cassette player. Drag or use arrows to rotate."><img src="assets/deck-match-right.png" draggable="false" alt="IP-92 stereo"><span id="readout"></span><button id="load" aria-label="Insert selected cassette"></button></div>
-  <div class="deck-controls"><span id="deck-help">Loading 3D · preview available</span><button id="deck-front" type="button">Front view</button></div><div id="library"></div></div>
+  <div class="rack"><div id="player" data-preview-view="right" tabindex="0" aria-label="Cassette player. Drag to rotate or use arrow keys."><img src="assets/deck-match-right.png" draggable="false" alt="IP-92 stereo"><span id="readout"></span><button id="load" aria-label="Insert selected cassette"></button></div>
+  <div class="deck-controls"><span id="deck-help">Loading 3D…</span><button id="deck-front" type="button">Front view</button></div><div id="library"></div></div>
   <div class="viewer"><div class="topline"><img src="assets/logo-night.svg" alt="IP."><span id="count"></span></div>
-  <div id="inspect" class="matched-tape" tabindex="0" aria-label="Cassette. Drag or use arrow keys to rotate."><img id="still" draggable="false" src="assets/shifter-matched.png" alt="SHIFTER cassette"></div>
-  <div class="meta"><div aria-live="polite"><h3 id="name"></h3><p id="genre"></p></div></div>
-  <div class="actions"><div class="viewer-controls"><span id="help">Loading 3D · preview available</span><button id="reset-tape" type="button">Reset view</button><button id="retry-3d" type="button" hidden>Retry 3D</button></div><div class="project-actions"><a id="open-project" href="shifter.html">Open project</a><button id="insert" type="button">Insert tape</button></div></div></div>
+  <div id="inspect" class="matched-tape" tabindex="0" aria-label="Cassette. Drag to rotate or use arrow keys."><img id="still" draggable="false" src="assets/shifter-matched.png" alt="SHIFTER cassette"></div>
+  <div class="meta"><div class="project-meta" aria-live="polite"><h3 id="name"></h3><p id="genre"></p><span id="help">Loading 3D…</span></div></div>
+  <div class="actions"><div class="viewer-controls"><button id="reset-tape" type="button">Reset view</button><button id="retry-3d" type="button" hidden>Retry 3D</button></div><div class="project-actions"><a id="open-project" href="shifter.html" aria-label="Open project without insertion animation">Skip animation</a><button id="insert" type="button"><span class="insert-play" aria-hidden="true"></span>Open project</button></div></div></div>
   </div>
   <details><summary>Project index</summary><div class="indexList"><a href="shifter.html">SHIFTER</a><a href="sten-logistics.html">STEN Logistics</a><a href="neon-courier.html">NEON COURIER</a><a href="opfor.html">OPFOR</a></div></details></section>
 <section id="skills" class="section skills profile-section">
@@ -76,5 +76,5 @@
 <details class="asset-credits" id="asset-credits"><summary>Asset credits</summary><p><a href="https://sketchfab.com/3d-models/honda-nsx-1990-1cc15628a00a4739a6b6c01128927c8d" target="_blank" rel="noopener noreferrer">Honda NSX 1990</a> by <a href="https://sketchfab.com/Lexyc16" target="_blank" rel="noopener noreferrer">Lexyc16</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution</a> (see source listing; NoAI). Adapted with a white paint material, applied modifiers, GLB conversion, and studio-rendered image fallbacks. Website interaction and presentation by Isaac.Prod.</p></details>
 </section>
 </main>
-<script src="theme.js?v=1.1.8"></script><script src="audio.js?v=1.1"></script><script src="navigation.js?v=1.1.8"></script><script src="app.js?v=1.2.7"></script><script src="hero-nsx.js?v=1.2.6"></script>
+<script src="theme.js?v=1.2.6"></script><script src="audio.js?v=1.1"></script><script src="navigation.js?v=1.1.8"></script><script src="app.js?v=1.2.12"></script><script src="hero-nsx.js?v=1.2.11"></script>
 </body></html>

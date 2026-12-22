@@ -3925,7 +3925,7 @@ async function loadScene(id) {
 function setMode(host, mode){
  host.dataset.mode=mode;
  const hint=host.id==='inspect'?el('help'):el('deck-help');
- if(hint) hint.textContent=mode==='3d'?'Drag to rotate':mode==='loading'?'Loading 3D · preview available':mode==='reconnecting'?'Restoring 3D · preview available':'Drag to tilt · image preview';
+ if(hint){hint.hidden=false;hint.textContent=mode==='3d'?'Drag to rotate':mode==='loading'?'Loading 3D…':mode==='reconnecting'?'Restoring 3D…':'Drag to tilt · image preview';}
  const retry=el('retry-3d');
  if(retry) retry.hidden=!['fallback','reconnecting'].some(m=>el('inspect').dataset.mode===m||el('player').dataset.mode===m);
 }
@@ -4150,9 +4150,7 @@ function rotateTape(dx,dy){
 }
 pointerControls(el('inspect'),rotateTape,key=>rotateTape(key==='ArrowLeft'?-22:key==='ArrowRight'?22:0,key==='ArrowUp'?-22:key==='ArrowDown'?22:0));
 function rotateDeck(dx,dy){
- deckYaw=clamp(deckYaw-dx*.009,-.8,.8);
- deckPitch=clamp(deckPitch+dy*.009,0,.65);
- deckView();
+ deckYaw=clamp(deckYaw-dx*.009,-.8,.8);deckPitch=clamp(deckPitch+dy*.009,0,.65);deckView();
 }
 pointerControls(el('player'),rotateDeck,key=>rotateDeck(key==='ArrowLeft'?17:key==='ArrowRight'?-17:0,key==='ArrowUp'?17:key==='ArrowDown'?-17:0));
 
@@ -4168,7 +4166,7 @@ function resetInsertion(){
  }
  if(tapeOrientation&&tapeViewer?.obj){tapeViewer.obj.quaternion.copy(tapeOrientation);tapeOrientation=null;tapeViewer.draw()}
  transition?.remove();transition=null;inserting=false;
- el('inspect').style.opacity='';el('insert').textContent='Insert tape';el('insert').disabled=false;
+ el('inspect').style.opacity='';el('insert').innerHTML='<span class="insert-play" aria-hidden="true"></span>Open project';el('insert').disabled=false;
  el('player').classList.remove('inserting-tape');readout();
 }
 const ease=t=>t*t*(3-2*t);
@@ -4280,6 +4278,7 @@ function insertTape(){
  }catch(error){console.warn('3D insertion unavailable; using direct navigation',error);navigate()}
 }
 el('insert').onclick=el('load').onclick=insertTape;
+
 for(const [label,left,action] of [['Previous tape',60,()=>selectProject((selected+3)%4)],['Next tape',69,()=>selectProject((selected+1)%4)],['Reset tape',78,()=>selectProject(selected)],['Play tape',88,insertTape],...[0,1,2,3].map(i=>['Preset '+(i+1),24+i*9,()=>selectProject(i)])]){
  const button=document.createElement('button');button.type='button';button.className='deckKey';button.style.left=left-4+'%';button.ariaLabel=label;button.onclick=action;el('player').append(button);
 }
